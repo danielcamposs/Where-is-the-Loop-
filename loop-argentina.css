@@ -1,0 +1,6 @@
+/* CSS para customizar o ícone loop-sem-fundo apenas para Argentina */
+.loop-logo-ARG {
+  /* Exemplo de customização: */
+  filter: drop-shadow(0 0 4px #00bf63);
+  /* Adicione outras propriedades conforme necessário */
+}

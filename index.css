@@ -2,7 +2,7 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
-    background: #d1e4d8;
+    background: #c3d9eb;
 } 
 .container {
     padding: 2rem;
@@ -17,7 +17,7 @@ h1 {
   align-items: center;
   font-size: 2rem; /* Ajuste conforme o tamanho desejado */
   gap: 0.5rem; /* Espaçamento entre o logo e o texto */
-  color: #1db954;
+  color: #201db9;
 }
 
 h1 img {

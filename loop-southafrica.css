@@ -1,0 +1,6 @@
+/* CSS para customizar o ícone loop-sem-fundo apenas para South Africa */
+.loop-logo-ZAF {
+  /* Sombra verde igual à Argentina */
+  filter: drop-shadow(0 0 4px #00bf63);
+  /* Adicione outras propriedades conforme necessário */
+}

@@ -1,0 +1,6 @@
+/* CSS para customizar o ícone loop-sem-fundo apenas para o Uruguai */
+.loop-logo-URY {
+  /* Sombra azul igual ao Chile */
+  filter: drop-shadow(0 0 4px #1976d2);
+  /* Adicione outras propriedades conforme necessário */
+}

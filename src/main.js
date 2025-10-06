@@ -1,7 +1,4 @@
 import { renderChart3 } from "./grafico3.js";
-import { renderChart4 } from "./grafico4.js";
-import { grafico2 } from "./grafico2.js";
-import { grafico1 } from "./grafico1.js";
 import { initializeDatabase } from "./dataLoader.js";
 document.addEventListener("DOMContentLoaded", () => {
   const loadingOverlay = document.getElementById("loadingOverlay");
@@ -14,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await initializeDatabase();
       console.log("Banco de dados inicializado");
 
-      progressText.textContent = "Carregando dados do Spotify...";
+      progressText.textContent = "Carregando dados do Loop...";
       progressBar.style.width = "50%";
 
       progressText.textContent = "Carregando GeoJSON do mundo...";
@@ -23,16 +20,13 @@ document.addEventListener("DOMContentLoaded", () => {
       progressText.textContent = "Construindo gráficos...";
       progressBar.style.width = "90%";
 
-      await grafico1();
-      await grafico2();
-      await renderChart3(geoData, function (siglaPais) {
-        renderChart4(siglaPais);
-      });
 
-      progressBar.style.width = "100%";
-      progressText.textContent = "Tudo pronto!";
-      await new Promise((r) => setTimeout(r, 500));
-      loadingOverlay.style.display = "none";
+  await renderChart3(geoData);
+
+  progressBar.style.width = "100%";
+  progressText.textContent = "Tudo pronto!";
+  await new Promise((r) => setTimeout(r, 500));
+  loadingOverlay.style.display = "none";
     } catch (error) {
       console.error("Erro no carregamento dos dados:", error);
       alert("Erro no carregamento dos dados: veja o console");
