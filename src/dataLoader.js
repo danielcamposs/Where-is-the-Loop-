@@ -2,29 +2,27 @@ import { loadDb } from "./config.js";
 
 let connection = null;
 
+/**
+ * Modificado: Inicializa a conexão com o banco de dados sem carregar o arquivo Parquet.
+ */
 export async function initializeDatabase() {
   try {
     const db = await loadDb();
     connection = await db.connect();
 
-    const response = await fetch("../data/spotify.parquet");
-    const buffer = await response.arrayBuffer();
+    // --- A LÓGICA QUE CARREGAVA O ARQUIVO 'spotify.parquet' FOI REMOVIDA ---
 
-    await db.registerFileBuffer("spotify.parquet", new Uint8Array(buffer));
-
-    await connection.query(`
-        CREATE TABLE IF NOT EXISTS spotify AS 
-        SELECT * FROM read_parquet('spotify.parquet')
-    `);
-
-    console.log("Database initialized and spotify table created successfully");
+    console.log("Conexão com o banco de dados inicializada com sucesso");
     return connection;
   } catch (error) {
-    console.error("Error initializing database:", error);
+    console.error("Erro ao inicializar o banco de dados:", error);
     throw error;
   }
 }
 
+/**
+ * Retorna a conexão ativa ou inicializa uma nova se não existir.
+ */
 export async function getConnection() {
   if (!connection) {
     return await initializeDatabase();
@@ -32,39 +30,50 @@ export async function getConnection() {
   return connection;
 }
 
-// Função auxiliar para executar queries
+/**
+ * Função auxiliar para executar queries SQL genéricas.
+ */
 export async function executeQuery(sql) {
   try {
     const conn = await getConnection();
     const result = await conn.query(sql);
-    const data = result.toArray().map(row => ({ ...row }))
-    return data
-  } catch (error) {
-    console.error("Error executing query:", error);
+    const data = result.toArray().map(row => ({ ...row }));
+    return data;
+  } catch (error) { // A CORREÇÃO FOI APLICADA AQUI
+    console.error("Erro ao executar a query:", error);
     throw error;
   }
 }
 
-// Função para obter informações sobre a tabela
+
+// --- ATENÇÃO COM AS FUNÇÕES ABAIXO ---
+
+/**
+ * ⚠️ ATENÇÃO: Esta função irá falhar, pois a tabela 'spotify' não existe mais.
+ */
 export async function getTableInfo() {
   try {
     const conn = await getConnection();
+    // A query abaixo vai causar um erro porque a tabela 'spotify' não é mais criada.
     const result = await conn.query("DESCRIBE spotify");
     return result.toArray();
   } catch (error) {
-    console.error("Error getting table info:", error);
+    console.error("Erro ao obter informações da tabela:", error);
     throw error;
   }
 }
 
-// Função para obter contagem total de registros
+/**
+ * ⚠️ ATENÇÃO: Esta função também irá falhar, pois a tabela 'spotify' não existe mais.
+ */
 export async function getTotalRecords() {
   try {
     const conn = await getConnection();
+    // A query abaixo vai causar um erro porque a tabela 'spotify' não é mais criada.
     const result = await conn.query("SELECT COUNT(*) as total FROM spotify");
     return result.toArray()[0].total;
   } catch (error) {
-    console.error("Error getting total records:", error);
+    console.error("Erro ao obter o total de registros:", error);
     throw error;
   }
 }
